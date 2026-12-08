@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { LogOut, User, BookOpen, Activity, Link as LinkIcon, Bot, Cpu, Box, Brain } from "lucide-react";
 import Link from "next/link";
 
+const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || "https://github.com/tahiralatif/Physical-AI-Humanoid-Robotics-Textbook/tree/main/docusaurus/docs";
+
 export default function DashboardPage() {
     const { data: session, isPending, error } = authClient.useSession();
     const router = useRouter();
@@ -137,7 +139,7 @@ export default function DashboardPage() {
                                     </span>
                                 </div>
                                 <Link
-                                    href="/Physical-AI-Humanoid-Robotics-Textbook/docs/introduction/overview"
+                                    href={DOCS_URL}
                                     target="_blank"
                                     className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300"
                                 >
@@ -196,7 +198,7 @@ export default function DashboardPage() {
                         </h2>
                         <div className="grid gap-4 md:grid-cols-2">
                             {/* Module 1 */}
-                            <Link href="/docs/introduction/overview" target="_blank" className="block">
+                            <Link href={DOCS_URL} target="_blank" className="block">
                                 <Card className="bg-zinc-900/80 border-zinc-800 hover:border-cyan-500/50 hover:shadow-[0_0_40px_rgba(34,211,238,0.25)] transition-all group h-full">
                                     <CardHeader>
                                         <CardTitle className="flex items-center justify-between text-sm font-semibold group-hover:text-cyan-300">

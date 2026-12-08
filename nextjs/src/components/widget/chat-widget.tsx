@@ -13,6 +13,9 @@ interface Message {
     content: string;
 }
 
+// Base URL of the FastAPI backend, set at build time
+const CHAT_API_URL = process.env.NEXT_PUBLIC_CHAT_API_URL;
+
 export function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
@@ -44,18 +47,22 @@ export function ChatWidget() {
         setInputValue("");
         setIsLoading(true);
 
-        // Mock API call - Phase 3 will connect to FastAPI
         try {
-            // simulate delay
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            if (!CHAT_API_URL) throw new Error("NEXT_PUBLIC_CHAT_API_URL is not set");
 
-            const botMsg: Message = {
-                role: "assistant",
-                content: "I'm currently a frontend demo. In Phase 3, I'll connect to the RAG backend to answer '" + userMsg.content + "' using the textbook content."
-            };
-            setMessages((prev) => [...prev, botMsg]);
+            const response = await fetch(`${CHAT_API_URL.replace(/\/$/, "")}/api/v1/chat`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                // messages[0] is the local greeting, not part of the conversation
+                body: JSON.stringify({ query: userMsg.content, history: messages.slice(1) }),
+            });
+            if (!response.ok) throw new Error(`Chat API returned ${response.status}`);
+
+            const data = await response.json();
+            setMessages((prev) => [...prev, { role: "assistant", content: data.answer }]);
         } catch (error) {
             console.error("Failed to send message", error);
+            setMessages((prev) => [...prev, { role: "assistant", content: "Sorry, I can't reach the assistant right now. Please try again later." }]);
         } finally {
             setIsLoading(false);
         }
