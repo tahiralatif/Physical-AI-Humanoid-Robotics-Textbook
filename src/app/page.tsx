@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Box, Brain, Cpu } from "lucide-react";
 
+const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || "https://github.com/tahiralatif/Physical-AI-Humanoid-Robotics-Textbook/tree/main/docusaurus/docs";
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white selection:bg-cyan-500/30 font-sans">
@@ -64,7 +66,7 @@ export default function Home() {
                 Get your Panaverse ID <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <Link href="/Physical-AI-Humanoid-Robotics-Textbook/docs/introduction/overview">
+            <Link href={DOCS_URL}>
               <Button
                 size="lg"
                 variant="outline"
